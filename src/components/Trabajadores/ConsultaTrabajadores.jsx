@@ -1213,11 +1213,11 @@ const ConsultaTrabajadores = (props) => {
                 </Container>
               </Modal.Body>
               <Modal.Footer>
-                <Button variant="secondary" onClick={handleClose}>
-                  Cerrar
-                </Button>
                 <Button variant="success" type="submit" disabled={isSubmitting}>
                   {isSubmitting ? "Creando..." : "Crear"}
+                </Button>
+                <Button variant="secondary" onClick={handleClose}>
+                  Cerrar
                 </Button>
               </Modal.Footer>
             </Form>
@@ -1537,11 +1537,11 @@ const ConsultaTrabajadores = (props) => {
           </Container>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleCloseSecondModal}>
-            Cancelar
-          </Button>
           <Button variant="success" onClick={handleUpdateData}>
             Actualizar
+          </Button>
+          <Button variant="secondary" onClick={handleCloseSecondModal}>
+            Cancelar
           </Button>
         </Modal.Footer>
       </Modal>

@@ -1,17 +1,24 @@
-import React, { useEffect, useState } from "react";
+import React, { useSyncExternalStore } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
 
-const ThemeToggle = () => {
-  const [theme, setTheme] = useState(document.documentElement.dataset.bsTheme || "light");
+const root = document.documentElement;
+const subscribe = (fn) => {
+  const observer = new MutationObserver(fn);
+  observer.observe(root, { attributes: true, attributeFilter: ["data-bs-theme"] });
+  return () => observer.disconnect();
+};
 
-  useEffect(() => {
-    document.documentElement.dataset.bsTheme = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
+const ThemeToggle = ({ inline }) => {
+  const dark = useSyncExternalStore(subscribe, () => root.dataset.bsTheme) === "dark";
+  const label = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  const toggle = () => {
+    root.dataset.bsTheme = dark ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.bsTheme);
+  };
   return (
-    <button type="button" className="btn btn-sipre rounded-pill shadow theme-toggle"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-      {theme === "dark" ? "Modo claro" : "Modo oscuro"}
+    <button type="button" className={"theme-btn " + (inline ? "header-theme" : "theme-floating")}
+      onClick={toggle} aria-label={label} title={label}>
+      {dark ? <FiSun /> : <FiMoon />}
     </button>
   );
 };

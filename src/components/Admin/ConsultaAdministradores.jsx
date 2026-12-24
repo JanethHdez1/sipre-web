@@ -628,11 +628,11 @@ const ConsultaAdministradores = () => {
           </Container>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
-            Cerrar
-          </Button>
           <Button variant="success" onClick={formik.handleSubmit}>
             Crear
+          </Button>
+          <Button variant="secondary" onClick={handleClose}>
+            Cerrar
           </Button>
         </Modal.Footer>
       </Modal>

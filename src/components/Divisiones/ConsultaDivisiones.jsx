@@ -794,15 +794,15 @@ const ConsultaDivisiones = () => {
           </Container>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
-            Cerrar
-          </Button>
           <Button
             variant="success"
             onClick={() => formik.handleSubmit()}
             disabled={formik.isSubmitting}
           >
             Crear
+          </Button>
+          <Button variant="secondary" onClick={handleClose}>
+            Cerrar
           </Button>
         </Modal.Footer>
       </Modal>
@@ -907,6 +907,13 @@ const ConsultaDivisiones = () => {
         </Modal.Body>
         <Modal.Footer>
           <Button
+            variant="success"
+            onClick={handleEditSave}
+            disabled={Object.keys(editErrors).length > 0}
+          >
+            Guardar cambios
+          </Button>
+          <Button
             variant="secondary"
             onClick={() => {
               setShowEdit(false);
@@ -914,13 +921,6 @@ const ConsultaDivisiones = () => {
             }}
           >
             Cerrar
-          </Button>
-          <Button
-            variant="success"
-            onClick={handleEditSave}
-            disabled={Object.keys(editErrors).length > 0}
-          >
-            Guardar cambios
           </Button>
         </Modal.Footer>
       </Modal>

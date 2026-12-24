@@ -1,3 +1,4 @@
+import ThemeToggle from "../Theme/ThemeToggle";
 import {
   FaList,
   FaUsers,
@@ -338,6 +339,7 @@ const Dashboard = () => {
               </h2>
 
               <div>
+                <ThemeToggle inline />
                 <button
                   onClick={handleLogout}
                   onMouseEnter={() => handleHover('logout')}
@@ -384,6 +386,7 @@ const Dashboard = () => {
               </h2>
 
               {/* Botón de Logout Móvil */}
+              <ThemeToggle inline />
               <button
                 onClick={handleLogout}
                 style={{ background: 'none', border: 'none', color: "var(--sipre-text-green)", padding: 0 }}

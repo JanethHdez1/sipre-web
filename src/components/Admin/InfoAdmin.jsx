@@ -284,6 +284,9 @@ const InfoAdmin = () => {
           </Form>
         </Modal.Body>
         <Modal.Footer className="justify-content-between d-flex">
+          <Button variant="success" onClick={handleUsernameChange}>
+            Guardar cambios
+          </Button>
           <Button
             variant="secondary"
             onClick={() => {
@@ -293,9 +296,7 @@ const InfoAdmin = () => {
           >
             Cancelar
           </Button>
-          <Button variant="success" onClick={handleUsernameChange}>
-            Guardar cambios
-          </Button>
+          
         </Modal.Footer>
       </Modal>
 
@@ -370,6 +371,9 @@ const InfoAdmin = () => {
         </Modal.Body>
 
         <Modal.Footer className="justify-content-between d-flex">
+          <Button variant="success" onClick={handlePasswordChange}>
+            Guardar cambios
+          </Button>
           <Button
             variant="secondary"
             onClick={() => {
@@ -380,9 +384,6 @@ const InfoAdmin = () => {
             }}
           >
             Cancelar
-          </Button>
-          <Button variant="success" onClick={handlePasswordChange}>
-            Guardar cambios
           </Button>
         </Modal.Footer>
       </Modal>
