@@ -523,15 +523,15 @@ const ConsultaCompras = () => {
           </Container>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleViewMoreClose}>
-            Cerrar
-          </Button>
           <Button
             variant="success"
             onClick={() => handleUpdateBuy(viewMoreData)}
             disabled={!viewMoreData || selectedStatus === "Pendiente"}
           >
             Guardar cambios
+          </Button>
+          <Button variant="secondary" onClick={handleViewMoreClose}>
+            Cerrar
           </Button>
         </Modal.Footer>
       </Modal>

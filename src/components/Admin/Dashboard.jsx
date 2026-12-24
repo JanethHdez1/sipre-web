@@ -1,3 +1,4 @@
+import ThemeToggle from "../Theme/ThemeToggle";
 import {
   FaList,
   FaUsers,
@@ -7,13 +8,13 @@ import {
   FaShoppingBag,
   FaCreditCard,
 } from "react-icons/fa";
-// 🌟 Usamos NavLink para poder saber la ruta activa
 import { NavLink, Outlet, useNavigate } from "react-router-dom"; 
 import { IoIosLogOut } from "react-icons/io";
 import Swal from "sweetalert2";
-// 🌟 Agregamos useRef para el fix del mouse rápido
-import React, { useState, useEffect, useRef } from "react"; 
-import SIPREImage from "../../../dist/assets/images/SIPRE 1.png";
+import { useState, useEffect, useRef } from "react"; 
+import PropTypes from "prop-types";
+import SIPREImage from "../../../public/assets/images/SIPRE1.png";
+
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -81,6 +82,8 @@ const Dashboard = () => {
         localStorage.removeItem("email");
         localStorage.removeItem("role");
         localStorage.removeItem("token");
+        localStorage.removeItem("id");
+        localStorage.removeItem("userAdmin");
         navigate("/");
       }
     });
@@ -92,7 +95,7 @@ const Dashboard = () => {
 
   // Estilo base de los enlaces para evitar repetirlos
   const linkBaseStyle = {
-    color: "#2D7541",
+    color: "var(--sipre-text-green)",
     marginRight: "20px",
     fontSize: "1.2em",
   };
@@ -101,19 +104,19 @@ const Dashboard = () => {
   const menuLinkStyle = (key, isActive) => ({
     // El estilo se aplica si está 'hovereado' o si la ruta está 'activa'
     borderLeft: (hoveredItem === key || isActive) ? "6px solid #2D7541" : "none",
-    backgroundColor: (hoveredItem === key || isActive) ? "#f4f4f4" : "transparent",
+    backgroundColor: (hoveredItem === key || isActive) ? "var(--sipre-hover)" : "transparent",
     paddingLeft: "16px",
   });
 
   const logoutButtonStyle = (isHover) => ({
     border: isHover ? "2px solid #2D7541" : "none",
-    backgroundColor: isHover ? "white" : "transparent",
+    backgroundColor: isHover ? "var(--sipre-surface)" : "transparent",
     borderRadius: isHover ? "5px" : "0",
     padding: "5px 10px",
     display: "flex",
     alignItems: "center",
     transition: "all 0.3s ease",
-    color: "#2D7541",
+    color: "var(--sipre-text-green)",
   });
 
   const SidebarContent = (props) => {
@@ -155,7 +158,7 @@ const Dashboard = () => {
             onClick={handleLinkClick} 
           >
             <FaList style={linkBaseStyle} />
-            <span style={{ color: "#2D7541" }}>Divisiones</span>
+            <span style={{ color: "var(--sipre-text-green)" }}>Divisiones</span>
           </NavLink>
         </li>
 
@@ -170,7 +173,7 @@ const Dashboard = () => {
             onClick={handleLinkClick}
           >
             <FaUsers style={linkBaseStyle} />
-            <span style={{ color: "#2D7541" }}>Trabajadores</span>
+            <span style={{ color: "var(--sipre-text-green)" }}>Trabajadores</span>
           </NavLink>
         </li>
 
@@ -186,7 +189,7 @@ const Dashboard = () => {
               onClick={handleLinkClick}
             >
               <FaUserTie style={linkBaseStyle} />
-              <span style={{ color: "#2D7541" }}>Administradores</span>
+              <span style={{ color: "var(--sipre-text-green)" }}>Administradores</span>
             </NavLink>
           </li>
         )}
@@ -202,7 +205,7 @@ const Dashboard = () => {
             onClick={handleLinkClick}
           >
             <FaChartPie style={linkBaseStyle} />
-            <span style={{ color: "#2D7541" }}>Centro de Reporte</span>
+            <span style={{ color: "var(--sipre-text-green)" }}>Centro de Reporte</span>
           </NavLink>
         </li>
 
@@ -217,7 +220,7 @@ const Dashboard = () => {
             onClick={handleLinkClick}
           >
             <FaShoppingBag style={linkBaseStyle} />
-            <span style={{ color: "#2D7541" }}>Compras</span>
+            <span style={{ color: "var(--sipre-text-green)" }}>Compras</span>
           </NavLink>
         </li>
 
@@ -232,7 +235,7 @@ const Dashboard = () => {
             onClick={handleLinkClick}
           >
             <FaCreditCard style={linkBaseStyle} />
-            <span style={{ color: "#2D7541" }}>Transacciones</span>
+            <span style={{ color: "var(--sipre-text-green)" }}>Transacciones</span>
           </NavLink>
         </li>
 
@@ -251,13 +254,17 @@ const Dashboard = () => {
             onClick={handleLinkClick}
           >
             <FaRegUserCircle style={linkBaseStyle} />
-            <span style={{ color: "#2D7541" }}>
+            <span style={{ color: "var(--sipre-text-green)" }}>
               {storedName} {storedApellido}
             </span>
           </NavLink>
         </li>
       </ul>
     );
+  };
+
+  SidebarContent.propTypes = {
+    className: PropTypes.string,
   };
 
   return (
@@ -268,7 +275,7 @@ const Dashboard = () => {
         <div
           className="col-lg-2 d-none d-lg-block"
           style={{
-            backgroundColor: "white",
+            backgroundColor: "var(--sipre-surface)",
             borderRight: "2px solid #ddd",
             height: "100vh",
             paddingTop: "30px",
@@ -289,7 +296,7 @@ const Dashboard = () => {
                   style={{
                     fontSize: "1.7em",
                     marginBottom: "5px",
-                    color: "#2D7541"
+                    color: "var(--sipre-text-green)"
                   }}
                 >
                   SIPRE
@@ -315,7 +322,7 @@ const Dashboard = () => {
           <nav
             className="navbar navbar-light d-none d-lg-block"
             style={{
-              backgroundColor: "white",
+              backgroundColor: "var(--sipre-surface)",
               boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
               padding: "10px 20px",
               position: "sticky", 
@@ -326,12 +333,13 @@ const Dashboard = () => {
             <div className="container-fluid">
               <h2
                 className="mb-0 navbar-brand"
-                style={{ color: "#2D7541" }}
+                style={{ color: "var(--sipre-text-green)" }}
               >
                 Administración
               </h2>
 
               <div>
+                <ThemeToggle inline />
                 <button
                   onClick={handleLogout}
                   onMouseEnter={() => handleHover('logout')}
@@ -349,7 +357,7 @@ const Dashboard = () => {
           <nav 
             className="navbar navbar-light d-lg-none"
             style={{
-              backgroundColor: "white",
+              backgroundColor: "var(--sipre-surface)",
               boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
               padding: "10px",
               position: "sticky", 
@@ -372,15 +380,16 @@ const Dashboard = () => {
               
               <h2
                 className="m-0 navbar-brand"
-                style={{ color: "#2D7541", fontSize: "1.5rem" }}
+                style={{ color: "var(--sipre-text-green)", fontSize: "1.5rem" }}
               >
                 Administración
               </h2>
 
               {/* Botón de Logout Móvil */}
+              <ThemeToggle inline />
               <button
                 onClick={handleLogout}
-                style={{ background: 'none', border: 'none', color: '#2D7541', padding: 0 }}
+                style={{ background: 'none', border: 'none', color: "var(--sipre-text-green)", padding: 0 }}
               >
                 <IoIosLogOut style={{ fontSize: "2em" }} />
               </button>
@@ -401,7 +410,7 @@ const Dashboard = () => {
                         alt="Logo"
                         style={{ width: "50px", marginRight: "10px" }}
                     />
-                    <h5 className="offcanvas-title fw-bold" id="offcanvasNavbarLabel" style={{ color: "#2D7541" }}>
+                    <h5 className="offcanvas-title fw-bold" id="offcanvasNavbarLabel" style={{ color: "var(--sipre-text-green)" }}>
                         SIPRE
                     </h5>
                 </div>

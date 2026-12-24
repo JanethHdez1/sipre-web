@@ -11,12 +11,15 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = {"*"})
 @RequiredArgsConstructor
 public class PasswordRecoveryController {
+
+    @org.springframework.beans.factory.annotation.Value("${app.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
     private final ServiceEmail emailService;
 
     @PostMapping("/enviar-correo")
     public ResponseEntity<?> sendRecoveryEmail(@RequestBody PasswordResetRequestDto requestDto) {
         String to = requestDto.getEmail();
-        String resetLink = "http://localhost:5173/cambiar-contra?email=" + to;
+        String resetLink = frontendUrl + "/cambiar-contra?email=" + to;
 
         emailService.sendResetPasswordEmail(to, resetLink);
 

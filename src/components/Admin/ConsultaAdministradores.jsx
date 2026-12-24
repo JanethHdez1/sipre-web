@@ -144,7 +144,7 @@ const ConsultaAdministradores = () => {
       return {
         ...baseStyle,
         backgroundColor: "rgba(45, 117, 65, 0.15)",
-        color: "#2D7541",
+        color: "var(--sipre-text-green)",
       };
     } else {
       return {
@@ -628,11 +628,11 @@ const ConsultaAdministradores = () => {
           </Container>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleClose}>
-            Cerrar
-          </Button>
           <Button variant="success" onClick={formik.handleSubmit}>
             Crear
+          </Button>
+          <Button variant="secondary" onClick={handleClose}>
+            Cerrar
           </Button>
         </Modal.Footer>
       </Modal>
