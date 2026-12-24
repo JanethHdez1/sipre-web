@@ -619,7 +619,7 @@ const ConsultaDivisiones = () => {
                       </span>
                     </div>
                   </Card.Title>
-                  <Card.Text>
+                  <Card.Text as="div">
                     <div>
                       <strong>Monto:</strong> {div.saldo}
                     </div>
@@ -740,7 +740,7 @@ const ConsultaDivisiones = () => {
               </Row>
 
               <Row className="mb-3">
-                <label>Monto:</label>
+                <Form.Label className="mb-2 fw-semibold">Monto:</Form.Label>
                 <Form.Control
                   type="text"
                   maxLength="12"

@@ -450,7 +450,7 @@ const ConsultaAdministradores = () => {
                         </span>
                       </div>
                     </Card.Title>
-                    <Card.Text>
+                    <Card.Text as="div">
                       <div>
                         <strong>Correo:</strong> {admin.email}
                       </div>

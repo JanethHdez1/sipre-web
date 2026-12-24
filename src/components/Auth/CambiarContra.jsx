@@ -18,15 +18,16 @@ const CambiarContra = () => {
     const [confirmPassword, setConfirmPassword] = useState("");
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
-    const email = queryParams.get("email");
+    const token = queryParams.get("token");
 
     const validationSchema = Yup.object({
         password: Yup.string()
+            .matches(/[^A-Za-z0-9\s]/, 'Incluye al menos un carácter especial')
+            .matches(/^\S*$/, 'La contraseña no debe contener espacios')
             .min(8, 'La contraseña debe tener al menos 8 caracteres')
             .matches(/[a-z]/, 'La contraseña debe contener al menos una minúscula')
             .matches(/[A-Z]/, 'La contraseña debe contener al menos una mayúscula')
             .matches(/[0-9]/, 'La contraseña debe contener al menos un número')
-            .matches(/^[a-zA-Z0-9]*$/, 'La contraseña no debe contener caracteres especiales, espacios o acentos')
             .required('Campo requerido'),
         confirmPassword: Yup.string()
             .oneOf([Yup.ref('password'), null], 'Las contraseñas deben coincidir')
@@ -46,9 +47,7 @@ const CambiarContra = () => {
 
     const handleUpdate = (newPassword) => {
         axios
-        .put(`${apiUrl}/admin/update-password`, null, {
-            params: { email: email, newPassword: newPassword },
-            })
+        .put(`${apiUrl}/admin/update-password`, { token, newPassword })
             .then((response) => {
                 Swal.fire({
                     icon: "success",

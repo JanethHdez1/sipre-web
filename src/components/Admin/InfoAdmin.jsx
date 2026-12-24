@@ -180,7 +180,7 @@ const InfoAdmin = () => {
       await axios.put(
         `${apiUrl}/admin/${adminData.id}/update-password`,
         null,
-        { params: { newPassword } }
+        { params: { currentPassword, newPassword } }
       );
 
       await Swal.fire({ icon: "success", title: "Contraseña actualizada", showConfirmButton: false, timer: 1500 });
