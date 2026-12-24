@@ -282,7 +282,7 @@ const ConsultaTrabajadores = (props) => {
       return {
         ...baseStyle,
         backgroundColor: "rgba(45, 117, 65, 0.15)",
-        color: "#2D7541",
+        color: "var(--sipre-text-green)",
       };
     } else {
       return {
@@ -1205,7 +1205,7 @@ const ConsultaTrabajadores = (props) => {
                       <Form.Label className="mb-0">
                         Saldo disponible de la división:
                       </Form.Label>
-                      <p style={{ fontWeight: "bold", color: "black" }}>
+                      <p style={{ fontWeight: "bold", color: "var(--bs-body-color)" }}>
                         ${(parseFloat(selectedDivisionSaldo) || 0).toFixed(2)}
                       </p>
                     </Col>
@@ -1529,7 +1529,7 @@ const ConsultaTrabajadores = (props) => {
                 <Form.Label className="mb-0">
                   Saldo disponible en la nueva división:
                 </Form.Label>
-                <p style={{ fontWeight: "bold", color: "black" }}>
+                <p style={{ fontWeight: "bold", color: "var(--bs-body-color)" }}>
                   ${(parseFloat(selectedDivisionSaldo) || 0).toFixed(2)}
                 </p>
               </Col>

@@ -19,6 +19,10 @@ const PrivateRoute = ({ element }) => {
   return isAuthenticated ? element : <Navigate to="/" />;
 };
 
+// Solo el rol 2 administra a otros administradores (igual que el menú)
+const RoleRoute = ({ role, element }) =>
+  localStorage.getItem('role') === role ? element : <Navigate to="/dashboard/divisiones" replace />;
+
 function AppRouter() {
   return (
     <BrowserRouter>
@@ -28,9 +32,10 @@ function AppRouter() {
         <Route path='/cambiar-contra' element={<CambiarContra/>} />
         <Route path='/cambiar-contra-trabajador' element={<CambiarContraWorker/>}/>
         <Route path="/dashboard" element={<PrivateRoute element={<Dashboard />} />}>
+          <Route index element={<Navigate to="divisiones" replace />} />
           <Route path="divisiones" element={<PrivateRoute element={<ConsultaDivisiones />} />} />
           <Route path="trabajadores" element={<PrivateRoute element={<ConsultaTrabajadores />} />} />
-          <Route path="administradores" element={<PrivateRoute element={<ConsultaAdministradores />} />} />
+          <Route path="administradores" element={<RoleRoute role="2" element={<ConsultaAdministradores />} />} />
           <Route path="compras" element={<PrivateRoute element={<ConsultaCompras />} />} />
           <Route path="transacciones" element={<PrivateRoute element={<ConsultaTransacciones />} />} />
           <Route path="infoadmin" element={<PrivateRoute element={<InfoAdmin />} />} />
@@ -38,6 +43,7 @@ function AppRouter() {
           
           {/* Añade otras rutas hijas según necesites */}
         </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

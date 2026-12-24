@@ -144,7 +144,7 @@ const ConsultaAdministradores = () => {
       return {
         ...baseStyle,
         backgroundColor: "rgba(45, 117, 65, 0.15)",
-        color: "#2D7541",
+        color: "var(--sipre-text-green)",
       };
     } else {
       return {

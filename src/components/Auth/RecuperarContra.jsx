@@ -8,13 +8,8 @@ import * as Yup from 'yup';
 import SIPREImage from "../../../public/assets/images/SIPRE1.png";
 import SIPRElogo from "../../../public/assets/images/logo2.png";
 
-
-
 //RUTA DE LA API
 const apiUrl = import.meta.env.VITE_API_URL;
-
-
-
 
 const RecuperarContra = () => {
   const navigate = useNavigate();
@@ -67,7 +62,7 @@ const RecuperarContra = () => {
   return (
     <section
       className="vh-100"
-      style={{ backgroundColor: "white", fontFamily: "Montserrat, sans-serif" }}
+      style={{ backgroundColor: "var(--sipre-surface)", fontFamily: "Montserrat, sans-serif" }}
     >
       <div className="container py-5 h-100">
         <div className="row d-flex justify-content-center align-items-center h-100">

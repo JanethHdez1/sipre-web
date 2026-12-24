@@ -149,3 +149,10 @@ mysql -u root -p sipreJanV1 < sql/sample_data.sql
 - **Puerto ocupado:** si `8080` está ocupado cambia `server.port` y actualiza `VITE_API_URL`.
 - **Problemas SMTP (Gmail):** activa 2FA y genera App Password para usar en `spring.mail.password`.
 - **CORS:** agrega `@CrossOrigin` en los controllers o configura un `WebMvcConfigurer` para desarrollo.
+
+## Tema claro y oscuro
+El botón inferior derecho cambia el tema. Se recuerda en el navegador y, la primera vez, sigue la preferencia del sistema. Los colores están en `src/theme.css`.
+
+## Variables de entorno
+- Frontend (`.env`): `VITE_API_URL=http://localhost:8080`
+- Backend (opcional): `APP_FRONTEND_URL`, URL del frontend usada en los correos de recuperación (por defecto `http://localhost:5173`).

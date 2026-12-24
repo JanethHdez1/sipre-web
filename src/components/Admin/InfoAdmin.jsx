@@ -197,8 +197,8 @@ const InfoAdmin = () => {
   };
 
   const readOnlyInputStyle = {
-    backgroundColor: "#f5f5f5",
-    color: "#495057",
+    backgroundColor: "var(--sipre-surface)",
+    color: "var(--bs-body-color)",
     borderColor: "#e9ecef",
   };
 

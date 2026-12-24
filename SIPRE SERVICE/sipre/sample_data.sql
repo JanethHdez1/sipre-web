@@ -18,13 +18,13 @@ VALUES
 ('Tecnología de la Información', TRUE, 'TI', 220000.00, 220000.00);
 
 -- Insertamos los registros en la tabla 'worker'
-INSERT INTO worker (id, saldo, saldototal, status, telefono, id_division, email, lastname, name, password, user_worker, direccion, nu_cuenta)
+INSERT INTO worker (saldo, saldototal, status, telefono, id_division, email, lastname, name, password, user_worker, direccion, nu_cuenta)
 VALUES
-  (1, 1500.00, 1500.00, TRUE, '7771112233', 1, 'juan.perez@example.com', 'Pérez', 'Juan', 'Pass!234', 'juanp', 'Calle Robles 123', 'CUENTA001'),
-  (2, 800.75, 800.75, TRUE, '7772223344', 1, 'maria.lopez@example.com', 'Lopez', 'María', 'M4r!aL0', 'marial', 'Privada Palmas 45', 'CUENTA002'),
-  (3, 1200.00, 1200.00, TRUE, '7773334455', 2, 'carlos.ramirez@example.com', 'Ramírez', 'Carlos', 'C4rl0s#', 'carlosr', 'Av. Central 456', 'CUENTA003'),
-  (4, 50.00, 50.00, TRUE, '7774445566', 2, 'ana.gomez@example.com', 'Gómez', 'Ana', 'An@Gomez9', 'anag', 'Calle Sur 33', 'CUENTA004'),
-  (5, 3000.00, 3000.00, FALSE, '7775556677', 3, 'luis.martinez@example.com', 'Martínez', 'Luis', 'Lui$M12', 'luism', 'Boulevard Norte 789', 'CUENTA005');
+  (1500.00, 1500.00, TRUE, '7771112233', 1, 'juan.perez@example.com', 'Pérez', 'Juan', 'Pass!234', 'juanp', 'Calle Robles 123', 'CUENTA001'),
+  (800.75, 800.75, TRUE, '7772223344', 1, 'maria.lopez@example.com', 'Lopez', 'María', 'M4r!aL0', 'marial', 'Privada Palmas 45', 'CUENTA002'),
+  (1200.00, 1200.00, TRUE, '7773334455', 2, 'carlos.ramirez@example.com', 'Ramírez', 'Carlos', 'C4rl0s#', 'carlosr', 'Av. Central 456', 'CUENTA003'),
+  (50.00, 50.00, TRUE, '7774445566', 2, 'ana.gomez@example.com', 'Gómez', 'Ana', 'An@Gomez9', 'anag', 'Calle Sur 33', 'CUENTA004'),
+  (3000.00, 3000.00, FALSE, '7775556677', 3, 'luis.martinez@example.com', 'Martínez', 'Luis', 'Lui$M12', 'luism', 'Boulevard Norte 789', 'CUENTA005');
 
 -- Insertamos los registros en la tabla 'buys'
 INSERT INTO buys (fecha, monto, id_division, id_worker, status, descripcion, comprobante)

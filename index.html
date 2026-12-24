@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/public/assets/images/SIPRE1.png" />
@@ -8,7 +8,11 @@
 
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Administrador</title>
+    <title>SIPRE | Administrador</title>
+    <script>
+      document.documentElement.dataset.bsTheme = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
   </head>
   <body>
     <div id="root"></div>
