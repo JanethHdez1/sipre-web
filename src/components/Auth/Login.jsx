@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
-import SIPREImage from "../../../dist/assets/images/SIPRE 1.png";
-import SIPRElogo from "../../../dist/assets/images/logo2.png";
+import SIPREImage from "../../../public/assets/images/SIPRE1.png";
+import SIPRElogo from "../../../public/assets/images/logo2.png";
 
 
 //RUTA DE LA API

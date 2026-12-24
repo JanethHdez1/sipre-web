@@ -13,7 +13,7 @@ import { IoIosLogOut } from "react-icons/io";
 import Swal from "sweetalert2";
 // 🌟 Agregamos useRef para el fix del mouse rápido
 import React, { useState, useEffect, useRef } from "react"; 
-import SIPREImage from "../../../dist/assets/images/SIPRE 1.png";
+import SIPREImage from "../../../public/assets/images/SIPRE1.png";
 
 const Dashboard = () => {
   const navigate = useNavigate();

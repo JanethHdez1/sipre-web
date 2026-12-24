@@ -5,8 +5,8 @@ import { Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from 'yup';
-import SIPREImage from "../../../dist/assets/images/SIPRE 1.png";
-import SIPRElogo from "../../../dist/assets/images/logo2.png";
+import SIPREImage from "../../../public/assets/images/SIPRE1.png";
+import SIPRElogo from "../../../public/assets/images/logo2.png";
 
 
 
