@@ -15,6 +15,9 @@
     @Transactional
     @RequiredArgsConstructor
     public class ServiceAdmin {
+
+        @org.springframework.beans.factory.annotation.Autowired
+        private mx.edu.utez.sipre.security.TokenService tokens;
         private final RepoAdmin repoAdmin;
 
         @Transactional(readOnly = true)
@@ -51,6 +54,7 @@
             if (existingAdminOptional.isEmpty()) {
                 return ResponseEntity.notFound().build();
             }
+            if (admin.getPassword() == null) admin.setPassword(existingAdminOptional.get().getPassword());
             BeanAdmin updatedAdmin = repoAdmin.save(admin);
             return ResponseEntity.ok().body(updatedAdmin);
         }
@@ -81,7 +85,7 @@
             }
 
             BeanAdmin storedAdmin = adminOptional.get();
-            if (!storedAdmin.getPassword().equals(admin.getPassword())) {
+            if (!mx.edu.utez.sipre.security.Passwords.matches(admin.getPassword(), storedAdmin.getPassword())) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Collections.singletonMap("status", "error"));
             }
 
@@ -93,7 +97,9 @@
             Map<String, String> responseData = new HashMap<>();
 
             responseData.put("id", storedAdmin.getId().toString());
-            responseData.put("token", generateToken());
+            responseData.put("token", storedAdmin.getRole() == 2
+                    ? tokens.access(storedAdmin.getId(), "ADMIN", "SUPERADMIN")
+                    : tokens.access(storedAdmin.getId(), "ADMIN"));
             responseData.put("name", storedAdmin.getName());
             responseData.put("role", String.valueOf(storedAdmin.getRole()));
             responseData.put("email", storedAdmin.getEmail());

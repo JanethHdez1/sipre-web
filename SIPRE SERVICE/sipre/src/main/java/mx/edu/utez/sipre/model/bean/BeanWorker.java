@@ -23,6 +23,7 @@ public class BeanWorker {
     private String lastname;
     @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
     @Column(name = "password", length = 100, nullable = false)
     private String password;
     @Column(name = "status", length = 1, nullable = false)
@@ -48,4 +49,14 @@ public class BeanWorker {
     @OneToMany(mappedBy = "beanWorker")
     @JsonIgnore
     private List<BeanBuys> buys;
+
+    public void setPassword(String password) {
+        if (password != null && !password.isBlank()) this.password = password;
+    }
+
+    @jakarta.persistence.PrePersist
+    @jakarta.persistence.PreUpdate
+    private void hashPassword() {
+        password = mx.edu.utez.sipre.security.Passwords.hashIfNeeded(password);
+    }
 }

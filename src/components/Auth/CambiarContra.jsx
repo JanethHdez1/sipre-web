@@ -1,3 +1,4 @@
+import PasswordInput from "../../ui/PasswordInput";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -107,8 +108,7 @@ const CambiarContra = () => {
                                                 Cambiar contraseña
                                             </h1>
                                             <div className="form-outline mb-4">
-                                                <input
-                                                    type="password"
+                                                <PasswordInput minLength={8} maxLength={72}
                                                     id="password"
                                                     className="form-control form-control-lg"
                                                     {...formik.getFieldProps('password')}
@@ -121,8 +121,7 @@ const CambiarContra = () => {
                                                 ) : null}
                                             </div>
                                             <div className="form-outline mb-4">
-                                                <input
-                                                    type="password"
+                                                <PasswordInput minLength={8} maxLength={72}
                                                     id="confirmPassword"
                                                     className="form-control form-control-lg"
                                                     {...formik.getFieldProps('confirmPassword')}

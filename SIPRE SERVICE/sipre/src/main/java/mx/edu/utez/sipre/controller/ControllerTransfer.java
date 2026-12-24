@@ -44,7 +44,7 @@ public class ControllerTransfer {
     }
 
     @PostMapping("/")
-    public ResponseEntity<?> save(@RequestBody DtoTransfer dtoTransfer) {
+    public ResponseEntity<?> save(@jakarta.validation.Valid @RequestBody DtoTransfer dtoTransfer) {
         return ResponseEntity.ok(serviceTransfer.save(dtoTransfer));
     }
 

@@ -56,3 +56,6 @@ main,.table-responsive,.table{animation:fade-in .35s ease}
 @keyframes bar{from{width:100%}to{width:0}}
 @keyframes run{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*:not(.toast-x i){animation-duration:.01ms!important;transition:none!important}}
+
+.modal .row:has(>.form-label){--bs-gutter-x:0}
+.modal .input-group{padding-inline:0}

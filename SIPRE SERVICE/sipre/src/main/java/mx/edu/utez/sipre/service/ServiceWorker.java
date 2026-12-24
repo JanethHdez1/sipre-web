@@ -19,6 +19,9 @@
     @Transactional
     @RequiredArgsConstructor
     public class ServiceWorker {
+
+        @org.springframework.beans.factory.annotation.Autowired
+        private mx.edu.utez.sipre.security.TokenService tokens;
         private final RepoWorker repoWorker;
         private final RepoDivision repoDivision;
 
@@ -302,7 +305,7 @@
             }
 
             BeanWorker storedWorker = workerOptional.get();
-            if (!storedWorker.getPassword().equals(workerRequest.getPassword())) {
+            if (!mx.edu.utez.sipre.security.Passwords.matches(workerRequest.getPassword(), storedWorker.getPassword())) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Collections.singletonMap("error", "Contraseña incorrecta"));
             }
 
@@ -313,7 +316,7 @@
 
             // Añadir nuCuenta al mapa de respuesta
             Map<String, String> responseData = new HashMap<>();
-            responseData.put("token", generateToken());
+            responseData.put("token", tokens.access(storedWorker.getId(), "WORKER"));
             responseData.put("id", String.valueOf(storedWorker.getId()));
             responseData.put("name", storedWorker.getName());
             responseData.put("lastname", storedWorker.getLastname());

@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Button, Container, Modal, Row, Form, Card, Col } from "react-bootstrap";
+import { Button, Container, Modal, Row, Form, Card, Col, InputGroup } from "react-bootstrap";
 import { AiFillEdit } from "react-icons/ai";
 import { HiArrowSmRight, HiArrowSmLeft } from "react-icons/hi";
 import { FaPlus } from "react-icons/fa";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useTable, usePagination, useGlobalFilter } from "react-table";
 import axios from 'axios';
@@ -18,6 +19,7 @@ const ConsultaAdministradores = () => {
   const [selectedAdministrador, setSelectedAdministrador] = useState(null);
   const [show, setShow] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     const fetchAdministradores = async () => {
@@ -305,7 +307,7 @@ const ConsultaAdministradores = () => {
 
           <Col xs={12} md={{ span: 5, offset: 3 }}>
             <Form.Group>
-              <Form.Control
+              <Form.Control maxLength={100}
                 type="text"
                 placeholder="Buscar administrador..."
                 value={search}
@@ -516,10 +518,9 @@ const ConsultaAdministradores = () => {
             <Form onSubmit={formik.handleSubmit}>
               <Row className="mb-3">
                 <Form.Label className="mb-2 fw-semibold">Nombre:</Form.Label>
-                <Form.Control
+                <Form.Control minLength={2} maxLength={100}
                   type="text"
                   placeholder=""
-                  maxLength="50"
                   name="name"
                   value={formik.values.name}
                   onChange={formik.handleChange}
@@ -528,8 +529,8 @@ const ConsultaAdministradores = () => {
                     formik.touched.name && formik.errors.name
                       ? "is-invalid"
                       : formik.touched.name
-                      ? "is-valid"
-                      : ""
+                        ? "is-valid"
+                        : ""
                   }
                 />
                 {formik.touched.name && formik.errors.name && (
@@ -538,10 +539,9 @@ const ConsultaAdministradores = () => {
               </Row>
               <Row className="mb-3">
                 <Form.Label className="mb-2 fw-semibold">Apellidos:</Form.Label>
-                <Form.Control
+                <Form.Control minLength={2} maxLength={100}
                   type="text"
                   placeholder=""
-                  maxLength="50"
                   name="apellido"
                   value={formik.values.apellido}
                   onChange={formik.handleChange}
@@ -550,8 +550,8 @@ const ConsultaAdministradores = () => {
                     formik.touched.apellido && formik.errors.apellido
                       ? "is-invalid"
                       : formik.touched.apellido
-                      ? "is-valid"
-                      : ""
+                        ? "is-valid"
+                        : ""
                   }
                 />
                 {formik.touched.apellido && formik.errors.apellido && (
@@ -560,10 +560,9 @@ const ConsultaAdministradores = () => {
               </Row>
               <Row className="mb-3">
                 <Form.Label className="mb-2 fw-semibold">Usuario:</Form.Label>
-                <Form.Control
+                <Form.Control minLength={5} maxLength={25}
                   type="text"
                   placeholder=""
-                  maxLength="25"
                   name="userAdmin"
                   value={formik.values.userAdmin}
                   onChange={formik.handleChange}
@@ -572,8 +571,8 @@ const ConsultaAdministradores = () => {
                     formik.touched.userAdmin && formik.errors.userAdmin
                       ? "is-invalid"
                       : formik.touched.userAdmin
-                      ? "is-valid"
-                      : ""
+                        ? "is-valid"
+                        : ""
                   }
                 />
                 {formik.touched.userAdmin && formik.errors.userAdmin && (
@@ -582,10 +581,9 @@ const ConsultaAdministradores = () => {
               </Row>
               <Row className="mb-3">
                 <Form.Label className="mb-2 fw-semibold">Correo electrónico:</Form.Label>
-                <Form.Control
+                <Form.Control minLength={5} maxLength={100}
                   type="text"
                   placeholder=""
-                  maxLength="25"
                   name="email"
                   value={formik.values.email}
                   onChange={formik.handleChange}
@@ -594,8 +592,8 @@ const ConsultaAdministradores = () => {
                     formik.touched.email && formik.errors.email
                       ? "is-invalid"
                       : formik.touched.email
-                      ? "is-valid"
-                      : ""
+                        ? "is-valid"
+                        : ""
                   }
                 />
                 {formik.touched.email && formik.errors.email && (
@@ -603,23 +601,34 @@ const ConsultaAdministradores = () => {
                 )}
               </Row>
               <Row className="mb-3">
-                <Form.Label className="mb-2 fw-semibold">Contraseña:</Form.Label>
-                <Form.Control
-                  type="password"
-                  placeholder=""
-                  maxLength="12"
-                  name="password"
-                  value={formik.values.password}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  className={
-                    formik.touched.password && formik.errors.password
-                      ? "is-invalid"
-                      : formik.touched.password
-                      ? "is-valid"
-                      : ""
-                  }
-                />
+                <Form.Label className="mb-2 fw-semibold">Contraseña</Form.Label>
+                <InputGroup>
+                  <Form.Control minLength={8} maxLength={72}
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Contraseña"
+                    name="password"
+                    value={formik.values.password}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    aria-describedby="toggle-new-pass"
+                    className={
+                      formik.touched.password && formik.errors.password
+                        ? "is-invalid"
+                        : formik.touched.password
+                          ? "is-valid"
+                          : ""
+                    }
+                  />
+                  <InputGroup.Text
+                    id="toggle-new-pass"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => setShowPassword((s) => !s)}
+                    role="button"
+                    aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  >
+                    {showPassword ? <FiEyeOff /> : <FiEye />}
+                  </InputGroup.Text>
+                </InputGroup>
                 {formik.touched.password && formik.errors.password && (
                   <div className="invalid-feedback d-block">{formik.errors.password}</div>
                 )}
@@ -645,10 +654,9 @@ const ConsultaAdministradores = () => {
           <Container>
             <Row className="mb-3">
               <Form.Label className="mb-2 fw-semibold">Nombre:</Form.Label>
-              <Form.Control
+              <Form.Control minLength={2} maxLength={100}
                 type="text"
                 placeholder=""
-                maxLength="50"
                 value={selectedAdministrador?.name || ''}
                 onChange={(e) => setSelectedAdministrador({ ...selectedAdministrador, name: e.target.value })}
                 disabled={selectedAdministrador?.status === false}
@@ -656,10 +664,9 @@ const ConsultaAdministradores = () => {
             </Row>
             <Row className="mb-3">
               <Form.Label className="mb-2 fw-semibold">Apellidos:</Form.Label>
-              <Form.Control
+              <Form.Control minLength={2} maxLength={100}
                 type="text"
                 placeholder=""
-                maxLength="50"
                 value={selectedAdministrador?.apellido || ''}
                 onChange={(e) => setSelectedAdministrador({ ...selectedAdministrador, apellido: e.target.value })}
                 disabled={selectedAdministrador?.status === false}
@@ -667,10 +674,9 @@ const ConsultaAdministradores = () => {
             </Row>
             <Row className="mb-3">
               <Form.Label className="mb-2 fw-semibold">Usuario:</Form.Label>
-              <Form.Control
+              <Form.Control minLength={5} maxLength={25}
                 type="text"
                 placeholder=""
-                maxLength="25"
                 value={selectedAdministrador?.userAdmin || ''}
                 onChange={(e) => setSelectedAdministrador({ ...selectedAdministrador, userAdmin: e.target.value })}
                 disabled={selectedAdministrador?.status === false}
@@ -678,10 +684,9 @@ const ConsultaAdministradores = () => {
             </Row>
             <Row className="mb-3">
               <Form.Label className="mb-2 fw-semibold">Correo electrónico:</Form.Label>
-              <Form.Control
+              <Form.Control minLength={5} maxLength={100}
                 type="text"
                 placeholder=""
-                maxLength="25"
                 value={selectedAdministrador?.email || ''}
                 onChange={(e) => setSelectedAdministrador({ ...selectedAdministrador, email: e.target.value })}
                 disabled={selectedAdministrador?.status === false}
@@ -701,11 +706,11 @@ const ConsultaAdministradores = () => {
           </Container>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleEditClose}>
-            Cerrar
-          </Button>
           <Button variant="success" onClick={handleEditSave}>
             Guardar cambios
+          </Button>
+          <Button variant="secondary" onClick={handleEditClose}>
+            Cerrar
           </Button>
         </Modal.Footer>
       </Modal>

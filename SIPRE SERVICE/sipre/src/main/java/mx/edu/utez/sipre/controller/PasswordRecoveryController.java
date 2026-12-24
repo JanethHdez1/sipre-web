@@ -15,13 +15,14 @@ public class PasswordRecoveryController {
     @org.springframework.beans.factory.annotation.Value("${app.frontend-url:http://localhost:5173}")
     private String frontendUrl;
     private final ServiceEmail emailService;
+    private final mx.edu.utez.sipre.model.repositories.RepoAdmin users;
+    private final mx.edu.utez.sipre.security.TokenService tokens;
 
     @PostMapping("/enviar-correo")
     public ResponseEntity<?> sendRecoveryEmail(@RequestBody PasswordResetRequestDto requestDto) {
         String to = requestDto.getEmail();
-        String resetLink = frontendUrl + "/cambiar-contra?email=" + to;
-
-        emailService.sendResetPasswordEmail(to, resetLink);
+        users.findByEmail(to).ifPresent(user -> emailService.sendResetPasswordEmail(to,
+                frontendUrl + "/cambiar-contra?token=" + tokens.reset(to, "admin", user.getPassword())));
 
         return ResponseEntity.ok("Correo de recuperación enviado.");
     }

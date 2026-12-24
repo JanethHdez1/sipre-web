@@ -1,3 +1,4 @@
+import PasswordInput from "../../ui/PasswordInput";
 import React, { useEffect, useState } from "react";
 import {
   Button,
@@ -580,7 +581,7 @@ const ConsultaTrabajadores = (props) => {
 
           <Col xs={12} md={{ span: 5, offset: 3 }}>
             <Form.Group>
-              <Form.Control
+              <Form.Control maxLength={100}
                 type="text"
                 placeholder="Buscar trabajador..."
                 value={search}
@@ -857,7 +858,7 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Nombre:
                         </Form.Label>
-                        <Form.Control
+                        <Form.Control minLength={2} maxLength={100}
                           type="text"
                           name="name"
                           value={values.name}
@@ -870,7 +871,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="50"
                         />
                         {touched.name && errors.name && (
                           <div className="invalid-feedback d-block">
@@ -884,7 +884,7 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Apellidos:
                         </Form.Label>
-                        <Form.Control
+                        <Form.Control minLength={2} maxLength={100}
                           type="text"
                           name="lastname"
                           value={values.lastname}
@@ -897,7 +897,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="50"
                         />
                         {touched.lastname && errors.lastname && (
                           <div className="invalid-feedback d-block">
@@ -914,7 +913,7 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Teléfono: (10 dígitos)
                         </Form.Label>
-                        <Form.Control
+                        <Form.Control minLength={10} maxLength={10}
                           type="text"
                           name="telefono"
                           value={values.telefono}
@@ -938,7 +937,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="10"
                         />
                         {touched.telefono && errors.telefono && (
                           <div className="invalid-feedback d-block">
@@ -952,7 +950,7 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Correo Electrónico:
                         </Form.Label>
-                        <Form.Control
+                        <Form.Control minLength={5} maxLength={100}
                           type="text"
                           name="email"
                           value={values.email}
@@ -965,7 +963,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="25"
                         />
                         {touched.email && errors.email && (
                           <div className="invalid-feedback d-block">
@@ -982,7 +979,7 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Número de cuenta:
                         </Form.Label>
-                        <Form.Control
+                        <Form.Control minLength={5} maxLength={30}
                           type="text"
                           name="nuCuenta"
                           value={values.nuCuenta}
@@ -995,7 +992,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="24"
                         />
                         {touched.nuCuenta && errors.nuCuenta && (
                           <div className="invalid-feedback d-block">
@@ -1009,7 +1005,7 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Dirección:
                         </Form.Label>
-                        <Form.Control
+                        <Form.Control minLength={5} maxLength={150}
                           type="text"
                           name="direccion"
                           value={values.direccion}
@@ -1022,7 +1018,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="80"
                         />
                         {touched.direccion && errors.direccion && (
                           <div className="invalid-feedback d-block">
@@ -1048,7 +1043,7 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Usuario:
                         </Form.Label>
-                        <Form.Control
+                        <Form.Control minLength={5} maxLength={25}
                           type="text"
                           name="userWorker"
                           value={values.userWorker}
@@ -1061,7 +1056,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="25"
                         />
                         {touched.userWorker && errors.userWorker && (
                           <div className="invalid-feedback d-block">
@@ -1075,8 +1069,8 @@ const ConsultaTrabajadores = (props) => {
                         <Form.Label className="mb-2 fw-semibold">
                           Contraseña:
                         </Form.Label>
-                        <Form.Control
-                          type="password"
+                        <PasswordInput minLength={8} maxLength={72}
+                          as={Form.Control}
                           name="password"
                           value={values.password}
                           onChange={handleChange}
@@ -1088,7 +1082,6 @@ const ConsultaTrabajadores = (props) => {
                               ? "is-valid"
                               : ""
                           }
-                          maxLength="12"
                         />
                         {touched.password && errors.password && (
                           <div className="invalid-feedback d-block">
@@ -1240,10 +1233,9 @@ const ConsultaTrabajadores = (props) => {
               <Col xs={12} md={6}>
                 <Form.Group>
                   <Form.Label className="mb-2 fw-semibold">Nombre:</Form.Label>
-                  <Form.Control
+                  <Form.Control minLength={2} maxLength={100}
                     type="text"
                     placeholder=""
-                    maxLength="50"
                     value={selectedTrabajador?.name || ""}
                     onChange={(e) =>
                       setSelectedTrabajador({
@@ -1260,10 +1252,9 @@ const ConsultaTrabajadores = (props) => {
                   <Form.Label className="mb-2 fw-semibold">
                     Apellido:
                   </Form.Label>
-                  <Form.Control
+                  <Form.Control minLength={2} maxLength={100}
                     type="text"
                     placeholder=""
-                    maxLength="50"
                     value={selectedTrabajador?.lastname || ""}
                     onChange={(e) =>
                       setSelectedTrabajador({
@@ -1282,10 +1273,9 @@ const ConsultaTrabajadores = (props) => {
                   <Form.Label className="mb-2 fw-semibold">
                     Teléfono: (10 dígitos)
                   </Form.Label>
-                  <Form.Control
+                  <Form.Control minLength={10} maxLength={10}
                     type="text"
                     placeholder=""
-                    maxLength="10"
                     value={selectedTrabajador?.telefono || ""}
                     onChange={(e) => {
                       const re = /^[0-9\b]+$/;
@@ -1305,10 +1295,9 @@ const ConsultaTrabajadores = (props) => {
                   <Form.Label className="mb-2 fw-semibold">
                     Dirección:
                   </Form.Label>
-                  <Form.Control
+                  <Form.Control minLength={5} maxLength={150}
                     type="text"
                     placeholder=""
-                    maxLength="80"
                     value={selectedTrabajador?.direccion || ""}
                     onChange={(e) =>
                       setSelectedTrabajador({
@@ -1327,10 +1316,9 @@ const ConsultaTrabajadores = (props) => {
                   <Form.Label className="mb-2 fw-semibold">
                     Número de cuenta:
                   </Form.Label>
-                  <Form.Control
+                  <Form.Control minLength={5} maxLength={30}
                     type="text"
                     placeholder=""
-                    maxLength="24"
                     value={selectedTrabajador?.nuCuenta || ""}
                     onChange={(e) =>
                       setSelectedTrabajador({
@@ -1347,10 +1335,9 @@ const ConsultaTrabajadores = (props) => {
                   <Form.Label className="mb-2 fw-semibold">
                     Correo Electrónico:
                   </Form.Label>
-                  <Form.Control
+                  <Form.Control minLength={5} maxLength={100}
                     type="text"
                     placeholder=""
-                    maxLength="25"
                     value={selectedTrabajador?.email || ""}
                     onChange={(e) =>
                       setSelectedTrabajador({
@@ -1395,10 +1382,9 @@ const ConsultaTrabajadores = (props) => {
               <Col xs={12} md={6}>
                 <Form.Group>
                   <Form.Label className="mb-2 fw-semibold">Usuario:</Form.Label>
-                  <Form.Control
+                  <Form.Control minLength={5} maxLength={25}
                     type="text"
                     placeholder=""
-                    maxLength="25"
                     value={selectedTrabajador?.userWorker || ""}
                     onChange={(e) =>
                       setSelectedTrabajador({
@@ -1415,10 +1401,9 @@ const ConsultaTrabajadores = (props) => {
                   <Form.Label className="mb-2 fw-semibold">
                     Contraseña:
                   </Form.Label>
-                  <Form.Control
-                    type="password"
+                  <PasswordInput minLength={8} maxLength={72}
+                    as={Form.Control}
                     placeholder=""
-                    maxLength="12"
                     value={selectedTrabajador?.password || ""}
                     onChange={(e) =>
                       setSelectedTrabajador({

@@ -1,3 +1,4 @@
+import PasswordInput from "../../ui/PasswordInput";
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import {
@@ -222,14 +223,14 @@ const InfoAdmin = () => {
               <Col xs={12} md={6}>
                 <Form.Group className="mb-3" controlId="adminApellido">
                   <Form.Label>Apellidos</Form.Label>
-                  <Form.Control type="text" readOnly disabled value={adminData.apellido} style={readOnlyInputStyle} />
+                  <Form.Control minLength={2} maxLength={100} type="text" readOnly disabled value={adminData.apellido} style={readOnlyInputStyle} />
                 </Form.Group>
               </Col>
 
               <Col xs={12} md={6}>
                 <Form.Group className="mb-3" controlId="adminUsuario">
                   <Form.Label>Usuario</Form.Label>
-                  <Form.Control type="text" readOnly disabled value={adminData.userAdmin} style={readOnlyInputStyle} />
+                  <Form.Control minLength={5} maxLength={25} type="text" readOnly disabled value={adminData.userAdmin} style={readOnlyInputStyle} />
                 </Form.Group>
               </Col>
 
@@ -317,8 +318,8 @@ const InfoAdmin = () => {
           <Form>
             <Form.Group className="mb-3" controlId="currentPassword">
               <Form.Label>Contraseña actual</Form.Label>
-              <Form.Control
-                type="password"
+              <PasswordInput maxLength={72}
+                as={Form.Control}
                 placeholder="Ingresa tu contraseña actual (si aplica)"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -328,7 +329,7 @@ const InfoAdmin = () => {
             <Form.Group className="mb-3" controlId="newPassword">
               <Form.Label>Nueva contraseña</Form.Label>
               <InputGroup>
-                <Form.Control
+                <Form.Control minLength={8} maxLength={72}
                   type={showPassword ? "text" : "password"}
                   placeholder="Nueva contraseña"
                   value={newPassword}
@@ -351,7 +352,7 @@ const InfoAdmin = () => {
             <Form.Group className="mb-0" controlId="confirmNewPassword">
               <Form.Label>Confirmar nueva contraseña</Form.Label>
               <InputGroup>
-                <Form.Control
+                <Form.Control minLength={8} maxLength={72}
                   type={showConfirmPassword ? "text" : "password"}
                   placeholder="Repite la nueva contraseña"
                   value={confirmNewPassword}

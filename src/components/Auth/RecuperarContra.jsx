@@ -101,7 +101,7 @@ const RecuperarContra = () => {
                         Solicitar cambio de contraseña
                       </h1>
                       <div className="form-outline mb-4">
-                        <input
+                        <input minLength={5} maxLength={100}
                           type="email"
                           id="form2Example17"
                           className="form-control form-control-lg"

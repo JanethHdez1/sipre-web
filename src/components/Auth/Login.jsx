@@ -1,3 +1,4 @@
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
@@ -53,16 +54,16 @@ const Login = () => {
             <h1 className="h3 mb-4">Iniciar sesión</h1>
             {error && <div className="alert alert-danger" role="alert">{error}</div>}
             <label className="form-label" htmlFor="username">Usuario</label>
-            <input id="username" className="form-control form-control-lg mb-3" autoComplete="username"
+            <input maxLength={50} id="username" className="form-control form-control-lg mb-3" autoComplete="username"
               required value={username} onChange={(e) => setUsername(e.target.value)} />
             <label className="form-label" htmlFor="password">Contraseña</label>
             <div className="input-group mb-2">
-              <input id="password" type={showPassword ? "text" : "password"} className="form-control form-control-lg"
+              <input maxLength={72} id="password" type={showPassword ? "text" : "password"} className="form-control form-control-lg"
                 autoComplete="current-password" required value={password}
                 onChange={(e) => setPassword(e.target.value)} />
-              <button type="button" className="btn btn-outline-secondary" aria-pressed={showPassword}
+              <button type="button" className="btn btn-outline-secondary" aria-pressed={showPassword} aria-label="Mostrar u ocultar contraseña"
                 onClick={() => setShowPassword(!showPassword)}>
-                {showPassword ? "Ocultar" : "Mostrar"}
+                {showPassword ? <FiEyeOff /> : <FiEye />}
               </button>
             </div>
             <Link className="small d-inline-block mb-4" style={{ color: "var(--sipre-text-green)" }} to="/recuperar">

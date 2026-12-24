@@ -474,7 +474,7 @@ const ConsultaDivisiones = () => {
 
           <Col xs={12} md={{ span: 5, offset: 3 }}>
             <Form.Group>
-              <Form.Control
+              <Form.Control maxLength={100}
                 type="text"
                 placeholder="Buscar división..."
                 value={search}
@@ -690,9 +690,8 @@ const ConsultaDivisiones = () => {
                 <Form.Label className="mb-2 fw-semibold">
                   Nombre de la división:
                 </Form.Label>
-                <Form.Control
+                <Form.Control minLength={2} maxLength={100}
                   type="text"
-                  maxLength="50"
                   placeholder="División Ejemplo"
                   name="name"
                   value={formik.values.name}
@@ -715,9 +714,8 @@ const ConsultaDivisiones = () => {
 
               <Row className="mb-3">
                 <Form.Label className="mb-2 fw-semibold">Siglas:</Form.Label>
-                <Form.Control
+                <Form.Control minLength={2} maxLength={10}
                   type="text"
-                  maxLength="6"
                   placeholder="SIGLAS"
                   name="siglas"
                   value={formik.values.siglas}
@@ -815,10 +813,9 @@ const ConsultaDivisiones = () => {
           <Container>
             <Row className="mb-2">
               <label>Nombre de la división:</label>
-              <Form.Control
+              <Form.Control minLength={2} maxLength={100}
                 type="text"
                 placeholder=""
-                maxLength="50"
                 value={selectedDivision?.name || ""}
                 onChange={(e) => {
                   const newDiv = { ...selectedDivision, name: e.target.value };
@@ -844,10 +841,9 @@ const ConsultaDivisiones = () => {
 
             <Row className="mb-2">
               <label>Siglas:</label>
-              <Form.Control
+              <Form.Control minLength={2} maxLength={10}
                 type="text"
                 placeholder=""
-                maxLength="6"
                 value={selectedDivision?.siglas || ""}
                 onChange={(e) => {
                   const newDiv = {

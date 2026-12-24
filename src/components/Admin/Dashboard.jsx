@@ -13,7 +13,7 @@ import { IoIosLogOut } from "react-icons/io";
 import Swal from "sweetalert2";
 import { useState, useEffect, useRef } from "react"; 
 import PropTypes from "prop-types";
-import SIPREImage from "../../../public/assets/images/SIPRE1.png";
+import SIPREImage from "/assets/images/SIPRE1.png";
 
 
 const Dashboard = () => {

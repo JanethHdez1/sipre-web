@@ -116,7 +116,7 @@ public class ControllerBuys {
 
 
     @PostMapping("/")
-    public ResponseEntity<?> save(@RequestBody DtoBuys dtoBuys) {
+    public ResponseEntity<?> save(@jakarta.validation.Valid @RequestBody DtoBuys dtoBuys) {
         return ResponseEntity.ok(serviceBuys.save(dtoBuys));
     }
 

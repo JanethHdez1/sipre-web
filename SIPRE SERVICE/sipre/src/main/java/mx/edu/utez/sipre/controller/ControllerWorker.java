@@ -20,6 +20,9 @@ import java.util.Optional;
 @CrossOrigin(origins = {"*"})
 @RequiredArgsConstructor
 public class ControllerWorker {
+
+    @org.springframework.beans.factory.annotation.Autowired
+    private mx.edu.utez.sipre.security.TokenService tokens;
     private final ServiceWorker serviceWorker;
     private final RepoWorker repoWorker;
 
@@ -44,13 +47,13 @@ public class ControllerWorker {
 
     @CrossOrigin(origins = {"*"})
     @PostMapping("/")
-    public ResponseEntity<?> save(@RequestBody DtoWorker dtoWorker) {
+    public ResponseEntity<?> save(@jakarta.validation.Valid @RequestBody DtoWorker dtoWorker) {
         return ResponseEntity.ok(serviceWorker.save(dtoWorker));
     }
 
     @CrossOrigin(origins = {"*"})
     @PutMapping("/{id}")
-    public ResponseEntity<String> update(@RequestBody DtoWorker dtoWorker) {
+    public ResponseEntity<String> update(@jakarta.validation.Valid @RequestBody DtoWorker dtoWorker) {
         ResponseEntity<String> responseEntity = serviceWorker.update(dtoWorker);
         return ResponseEntity.status(responseEntity.getStatusCode()).body(responseEntity.getBody());
     }
@@ -70,7 +73,7 @@ public class ControllerWorker {
 
     @CrossOrigin(origins = {"*"})
     @PutMapping("/{id}/infoPersonal")
-    public ResponseEntity<String> updateInfoPersonal(@RequestBody DtoWorker dtoWorker) {
+    public ResponseEntity<String> updateInfoPersonal(@jakarta.validation.Valid @RequestBody DtoWorker dtoWorker) {
         ResponseEntity<String> responseEntity = serviceWorker.updateInfoPersonal(dtoWorker);
         return ResponseEntity.status(responseEntity.getStatusCode()).body(responseEntity.getBody());
     }
@@ -100,12 +103,22 @@ public class ControllerWorker {
 
     @CrossOrigin(origins = {"*"})
     @PutMapping("/update-password")
-    public ResponseEntity<?> updateByEmail(@RequestParam String email, @RequestParam String newPassword) {
-        return serviceWorker.updateByEmail(email, newPassword);
+    public ResponseEntity<?> updateByEmail(@org.springframework.web.bind.annotation.RequestBody java.util.Map<String, String> body) {
+        try {
+            var jwt = tokens.decoder().decode(body.get("token"));
+            var user = repoWorker.findByEmail(jwt.getSubject()).orElseThrow();
+            var password = body.get("newPassword");
+            if (password != null && password.length() >= 8 && tokens.validReset(jwt, "worker", user.getPassword())) {
+                return serviceWorker.updateByEmail(user.getEmail(), password);
+            }
+        } catch (RuntimeException e) {
+            // token inválido, vencido o sin cuenta: misma respuesta
+        }
+        return ResponseEntity.badRequest().body("El enlace no es válido o ya venció");
     }
 
     @PutMapping("/{id}/username")
-    public ResponseEntity<String> updateUsernameMob(@PathVariable("id") Long id, @RequestBody DtoWorker dtoWorker) {
+    public ResponseEntity<String> updateUsernameMob(@PathVariable("id") Long id, @jakarta.validation.Valid @RequestBody DtoWorker dtoWorker) {
         try {
             return serviceWorker.updateUsername(id, dtoWorker.getUserWorker());
         } catch (Exception e) {
@@ -114,7 +127,7 @@ public class ControllerWorker {
     }
 
     @PutMapping("/{id}/password")
-    public ResponseEntity<String> updatePassword(@PathVariable("id") Long id, @RequestBody DtoWorker dtoWorker) {
+    public ResponseEntity<String> updatePassword(@PathVariable("id") Long id, @jakarta.validation.Valid @RequestBody DtoWorker dtoWorker) {
         try {
             return serviceWorker.updatePassword(id, dtoWorker.getPassword());
         } catch (Exception e) {
@@ -178,7 +191,7 @@ public class ControllerWorker {
 
   /*
     @PutMapping("/{id}/saldo")
-    public ResponseEntity<?> updateWorkerSaldo(@PathVariable Long id, @RequestBody Map<String, Double> saldoData) {
+    public ResponseEntity<?> updateWorkerSaldo(@PathVariable Long id, @jakarta.validation.Valid @RequestBody Map<String, Double> saldoData) {
         try {
             // Obtener el trabajador por su ID
             BeanWorker worker = serviceWorker.findById(id);

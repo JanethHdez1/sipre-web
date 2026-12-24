@@ -48,7 +48,7 @@ public class ControllerDivision{
     @CrossOrigin(origins = {"*"})
     @PostMapping("/")
 
-    public ResponseEntity<?> save(@RequestBody BeanDivision division){
+    public ResponseEntity<?> save(@jakarta.validation.Valid @RequestBody BeanDivision division){
         return ResponseEntity.ok(serviceDivision.save(division));
     }
 
@@ -119,7 +119,7 @@ public class ControllerDivision{
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateDivision(@PathVariable Long id, @RequestBody BeanDivision updatedDivision) {
+    public ResponseEntity<?> updateDivision(@PathVariable Long id, @jakarta.validation.Valid @RequestBody BeanDivision updatedDivision) {
         try {
             Optional<BeanDivision> divisionOptional = divisionRepository.findById(id);
             if (!divisionOptional.isPresent()) {
